@@ -54,15 +54,16 @@ body:has(#model:not([data-phase="待机"])) .stickers{opacity:0}
 #cam{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 #cam[aria-pressed=true]{background:#263b32;color:#fff8e6}
 .title{white-space:nowrap}
+#load{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;text-align:center;background:#fffdf5ed;border-radius:14px;padding:5px 11px;font-size:13px;z-index:3}#load a{color:#235843;margin-left:7px;white-space:nowrap}#load[hidden]{display:none}#loading{margin-right:3px}#model img{max-height:90%;object-fit:contain}
 </style>
-<header><div class="title"><img src="front.png" alt=""><h1>奶蛙</h1><small>NAIWA <span>by Lamtop</span></small></div>
+<header><div class="title"><img src="frog.webp" alt=""><h1>奶蛙</h1><small>NAIWA <span>by Lamtop</span></small></div>
 <div class="tools">
 <button id="less" title="缩小" aria-label="缩小"><i data-lucide="zoom-out"></i></button>
 <button id="more" title="放大" aria-label="放大"><i data-lucide="zoom-in"></i></button>
 <button id="reset" title="复位" aria-label="复位"><i data-lucide="rotate-ccw"></i></button>
 <button id="full" title="全屏" aria-label="全屏"><i data-lucide="maximize"></i></button>
 </div></header>
-<main>
+<main><div id="load"><span id="loading" role="status">正在打开奶蛙…</span><a href="naiwa-beat.webp">先看动图</a><a id="retry" hidden href="./">重试</a></div>
 <div class="stickers" aria-hidden="true">
 <img class="s01" alt="" src="sticker-01.webp">
 <img class="s03" alt="" src="sticker-03.webp">
@@ -71,10 +72,18 @@ body:has(#model:not([data-phase="待机"])) .stickers{opacity:0}
 <img class="s16" alt="" src="sticker-16.webp">
 <img class="s17" alt="" src="sticker-17.webp">
 </div>
-<section id="model"><img src="front.png" alt="奶蛙"></section>
+<section id="model"><img src="frog.webp" alt="奶蛙"></section>
 </main>
 <footer>
 <div class="actions"><button id="minute" aria-pressed="false" disabled>奶蛙沉浸式大笑 1min</button><button id="action" disabled>捧腹大笑</button><button id="cam" aria-pressed="false">运镜</button></div>
 <div id="hint">点击或按空格播放 · 长按续笑，松开亮掌 · 拖动旋转</div>
 </footer>
-<script src="studio.js"></script></html>
+<script>
+const notice=document.querySelector('#loading'),retry=document.querySelector('#retry');
+function warn(message){notice.textContent=message;retry.hidden=false}
+window.naiwaTimer=setTimeout(()=>warn('加载较慢'),12000);
+window.addEventListener('error',()=>{if(!document.querySelector('canvas'))warn('3D 启动失败')});
+if(!document.createElement('canvas').getContext('webgl2')){clearTimeout(window.naiwaTimer);warn('请用系统浏览器打开 3D')}else{
+ const script=document.createElement('script');script.src='player.js';script.onerror=()=>warn('播放器下载失败');document.body.appendChild(script);
+}
+</script></html>
