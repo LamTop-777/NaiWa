@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>艺术品奶蛙</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcfbf6;color:#25342b;font:15px/1.5 'Microsoft YaHei',sans-serif;height:100dvh;display:grid;grid-template-rows:72px minmax(0,1fr) 102px;overflow:hidden}
+header,.title,.tools,footer,button{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 clamp(14px,4vw,56px)}
+.title{gap:9px}.title img{width:36px;height:36px;object-fit:cover;object-position:50% 7%;border-radius:50%;background:#ffdf74}
+h1{font-size:22px;margin:0}.title small{font:700 11px Arial;letter-spacing:2px;color:#788177}
+.tools{gap:2px;padding:4px;background:#fff;border:1px solid #e7e7dd;border-radius:24px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;justify-content:center;height:36px;border-radius:24px;padding:0 13px}
+.tools button{width:36px;padding:0}.actions{display:flex;align-items:center;gap:12px}
+#cam{font-size:15px;height:46px;min-width:80px;border:1px solid #dedfd4}
+#cam[aria-pressed=false]:not(:hover){background:white}
+button:hover{background:#f1f3eb}button:focus-visible{outline:2px solid #398057;outline-offset:2px}button[aria-pressed=true]{background:#ffdf74}
+main{min-height:0;position:relative}#model{position:absolute;inset:0;display:grid;place-items:center}
+#model img{position:absolute;max-width:94%;height:90%;object-fit:contain}
+#model:before{content:'';width:min(55vw,49vh);height:5%;position:absolute;bottom:var(--floor,3%);border-radius:50%;background:#59482325;filter:blur(10px);opacity:var(--shadow,1)}
+canvas{position:absolute;inset:0;cursor:grab;touch-action:none;display:block}canvas:active{cursor:grabbing}
+footer{flex-direction:column;justify-content:center;gap:10px;padding-bottom:10px}
+#action{height:48px;min-width:180px;background:#ffda55;box-shadow:0 3px 0 #e7bb3f;font-size:17px;font-weight:700;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#action:hover{background:#ffe172}#action:active{transform:translateY(2px);box-shadow:0 1px 0 #e7bb3f}#action:disabled{opacity:.55}
+#hint{font-size:13px;color:#626d63;text-align:center}
+@media(max-width:510px){.title small{display:grid;gap:1px}h1{font-size:19px}.title{gap:5px}.title img{width:30px;height:30px}.tools button{width:32px}#cam{padding:0 9px}#hint{font-size:12px}footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(max-height:540px){#cam{height:40px}body{grid-template-rows:54px minmax(0,1fr) 58px}#hint{display:none}#action{height:40px}footer{padding:0}}
+.title small span{font:400 10px Arial;letter-spacing:0;color:#667468;white-space:nowrap}
+#minute{font-size:14px;font-variant-numeric:tabular-nums;min-width:180px;height:46px;border:1px solid #dedfd4;white-space:nowrap}
+#minute[aria-pressed=false]:not(:hover){background:white}
+#minute:disabled{opacity:.6}
+@media(max-width:520px){.actions{gap:6px}#minute,#action,#cam{min-width:0;padding:0 9px}#minute{width:152px;font-size:13px}#action{width:112px;font-size:15px}#cam{font-size:14px}}
+@media(max-width:355px){header{padding:0 8px}.title img{display:none}#minute{width:137px;font-size:12px}#action{width:98px;font-size:13px}#cam{font-size:13px}#hint{font-size:11px}}
+@media(max-height:540px){#minute{height:40px}}
+body{background:#fff8e6;isolation:isolate;color:#263b32}
+body:before,body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-2}
+body:before{background:radial-gradient(ellipse at 50% 48%,#fffdf5 12%,transparent 74%),radial-gradient(#e6ce932e 1.5px,transparent 1.6px) 0 0/16px 16px}
+body:after{opacity:0;background:radial-gradient(ellipse at center,#fff0a0,transparent 62%),radial-gradient(#ae632423 1px,transparent 1.3px) 0 0/6px 6px,repeating-conic-gradient(from 3deg at 50% 49%,#ffdf61 0deg 10deg,#ffcc46 10deg 20deg)}
+.stickers{position:absolute;inset:0;pointer-events:none;z-index:-1;user-select:none}
+.stickers img{position:absolute;width:min(var(--w),23vh);height:min(var(--w),23vh);object-fit:contain;top:var(--y);transform:translateY(-50%) rotate(var(--r));filter:drop-shadow(0 4px 4px #63401a22) saturate(.84);opacity:.84}
+.s03{--w:13vw;--y:16%;--r:-12deg;left:14%}.s04{--w:14vw;--y:14%;--r:10deg;right:13%}
+.s07{--w:14vw;--y:54%;--r:9deg;left:2%}.s16{--w:15vw;--y:49%;--r:-11deg;right:1%}
+.s01{--w:15vw;--y:84%;--r:-9deg;right:16%}.s17{--w:14vw;--y:85%;--r:9deg;left:17%}
+body:has(#model[data-phase="捧腹大笑"]):after{opacity:1}
+body:has(#model:not([data-phase="待机"])) .stickers{opacity:0}
+@media(prefers-reduced-motion:no-preference){body:after,.stickers{transition:opacity .16s ease-out}}
+.tools,.actions button{border:1.5px solid #364536;box-shadow:0 3px #364536;background:#fffef5}
+#minute,#cam{border-color:#364536}#action{box-shadow:0 3px #364536}#action:active{box-shadow:0 1px #364536}
+.title small{color:#344e40}.title img{border:1.5px solid #364536}
+@media(max-aspect-ratio:1/1){.s03,.s17{left:7%}.s04,.s01{right:7%}.s16{right:-2%}.s07{left:-2%}.stickers img{width:18vw;height:18vw}}
+@media(max-aspect-ratio:3/4){.stickers img{width:24vw;height:24vw}.s03,.s04{--y:11%}.s01,.s17{--y:89%}.s07{left:-6%}.s16{right:-6%}}
+@media(max-height:540px){.stickers img{width:min(13vw,19vh);height:min(13vw,19vh)}}
+#cam{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+#cam[aria-pressed=true]{background:#263b32;color:#fff8e6}
+.title{white-space:nowrap}
+</style>
+<header><div class="title"><img src="front.png" alt=""><h1>奶蛙</h1><small>NAIWA <span>by Lamtop</span></small></div>
+<div class="tools">
+<button id="less" title="缩小" aria-label="缩小"><i data-lucide="zoom-out"></i></button>
+<button id="more" title="放大" aria-label="放大"><i data-lucide="zoom-in"></i></button>
+<button id="reset" title="复位" aria-label="复位"><i data-lucide="rotate-ccw"></i></button>
+<button id="full" title="全屏" aria-label="全屏"><i data-lucide="maximize"></i></button>
+</div></header>
+<main>
+<div class="stickers" aria-hidden="true">
+<img class="s01" alt="" src="sticker-01.webp">
+<img class="s03" alt="" src="sticker-03.webp">
+<img class="s04" alt="" src="sticker-04.webp">
+<img class="s07" alt="" src="sticker-07.webp">
+<img class="s16" alt="" src="sticker-16.webp">
+<img class="s17" alt="" src="sticker-17.webp">
+</div>
+<section id="model"><img src="front.png" alt="奶蛙"></section>
+</main>
+<footer>
+<div class="actions"><button id="minute" aria-pressed="false" disabled>奶蛙沉浸式大笑 1min</button><button id="action" disabled>捧腹大笑</button><button id="cam" aria-pressed="false">运镜</button></div>
+<div id="hint">点击或按空格播放 · 长按续笑，松开亮掌 · 拖动旋转</div>
+</footer>
+<script src="studio.js"></script></html>
